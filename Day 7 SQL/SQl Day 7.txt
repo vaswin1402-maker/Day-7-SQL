@@ -1,0 +1,68 @@
+SQl Day 7
+
+5) Normalize a table with repeating groups into 2NF ? 
+
+Unnormalized Table (UNF)
+OrderID	  CustomerName	  Products
+101	  Ajith kumar	  Laptop, Mouse
+102	  Vikram  	  Mobile, Charger
+
+Problem: Multiple products are stored in a single column (repeating group).
+
+First Normal Form (1NF)
+OrderID	  CustomerName	        Product
+101	  Ajith Kumar	        Laptop
+101	  Ajith Kumar	        Mouse
+102	  Vikram	        Mobile
+102	  Vikram	        Charger
+Second Normal Form (2NF)
+
+Split into two tables:
+
+Orders
+
+OrderID  	CustomerName
+101	          Ajith Kumar
+102	          Vikram
+
+OrderDetails
+
+OrderID  	Product
+101	        Laptop
+101	        Mouse
+102	        Mobile
+102	        Charger
+
+Now all non-key attributes depend on the whole primary key.
+
+
+6) Show an example of 3NF using sample data ?
+
+
+Table Not in 3NF
+StudentID	StudentName	DeptID	  DeptName
+1	         Ajith Kumar	  D01	     CSE
+2	         Vikram	          D02	     ECE
+3	         Dhanush	  D01	     CSE
+
+Problem:
+
+DeptName depends on DeptID, not directly on StudentID.
+This is a transitive dependency.
+Convert to 3NF
+
+Students Table
+
+StudentID	StudentName	DeptID
+1	        Ajith Kumar	D01
+2	        Vikram	        D02
+3	        Dhanish 	D01
+
+Departments Table
+
+DeptID	DeptName
+D01	CSE
+D02	ECE
+
+
+
